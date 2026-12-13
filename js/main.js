@@ -37,7 +37,7 @@
 
   if (!form) return;
   
-var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEhVGXd8rNdmSPfIU6XJJVGapWlNH4CjsoiFJTiwRyPlwCG-861-AgNY8lxpDSp1AexA/exec";
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0b34JemJ-QycyyFzviU6sAXZsjt2Svko_hosVsFdLpsew2U1zzwyT5rAXLlgmDUxcQg/exec";
 
 
   var submitButton = form.querySelector('button[type="submit"]');
