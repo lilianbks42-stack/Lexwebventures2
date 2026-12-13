@@ -36,9 +36,8 @@
   var form = document.getElementById("form");
 
   if (!form) return;
-  
-var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0b34JemJ-QycyyFzviU6sAXZsjt2Svko_hosVsFdLpsew2U1zzwyT5rAXLlgmDUxcQg/exec";
 
+  var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0b34JemJ-QycyyFzviU6sAXZsjt2Svko_hosVsFdLpsew2U1zzwyT5rAXLlgmDUxcQg/exec";
 
   var submitButton = form.querySelector('button[type="submit"]');
   var statusMessage = document.getElementById("form-status");
@@ -48,9 +47,24 @@ var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw0b34JemJ-QycyyFzviU6
 
     if (!form.reportValidity()) return;
 
+    var phone = form.elements["phone"].value.trim();
+
+    // Basic phone number validation
+    var normalizedPhone = phone.replace(/[\s().-]/g, "");
+
+    if (!/^\+?[0-9]{7,15}$/.test(normalizedPhone)) {
+      form.elements["phone"].setCustomValidity(
+        "Please enter a valid phone number with your country code."
+      );
+      form.elements["phone"].reportValidity();
+      form.elements["phone"].setCustomValidity("");
+      return;
+    }
+
     var formData = {
       name: form.elements["name"].value.trim(),
       email: form.elements["email"].value.trim(),
+      phone: phone,
       business: form.elements["business"].value.trim(),
       service: form.elements["service"].value,
       message: form.elements["message"].value.trim(),
