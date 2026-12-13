@@ -36,8 +36,9 @@
   var form = document.getElementById("form");
 
   if (!form) return;
+  
+var SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzEhVGXd8rNdmSPfIU6XJJVGapWlNH4CjsoiFJTiwRyPlwCG-861-AgNY8lxpDSp1AexA/exec";
 
-  var SCRIPT_URL = "[https://script.google.com/macros/s/AKfycbzEhVGXd8rNdmSPfIU6XJJVGapWlNH4CjsoiFJTiwRyPlwCG-861-AgNY8lxpDSp1AexA/exec](https://script.google.com/macros/s/AKfycbzEhVGXd8rNdmSPfIU6XJJVGapWlNH4CjsoiFJTiwRyPlwCG-861-AgNY8lxpDSp1AexA/exec)";
 
   var submitButton = form.querySelector('button[type="submit"]');
   var statusMessage = document.getElementById("form-status");
